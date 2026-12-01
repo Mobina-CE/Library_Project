@@ -1,0 +1,56 @@
+{% extends 'library/base.html' %}
+
+{% block title %}رزروهای من{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 p-4 text-end" dir="rtl">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h3 class="fw-bold m-0">رزروهای من</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'book_list' %}" class="btn btn-outline-primary btn-sm px-3">لیست کتاب‌ها</a>
+            <a href="{% url 'my_books' %}" class="btn btn-outline-secondary btn-sm px-3">امانت‌های من</a>
+            <a href="{% url 'home' %}" class="btn btn-secondary btn-sm px-3">بازگشت به صفحه اصلی</a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center mb-0" dir="rtl">
+            <thead class="table-light">
+                <tr>
+                    <th>عنوان کتاب</th>
+                    <th>وضعیت فعلی کتاب</th>
+                    <th>تاریخ رزرو</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in reservations %}
+                    <tr>
+                        <td class="fw-semibold">{{ res.book.title }}</td>
+                        <td>
+                            {% if res.book.quantity > 0 %}
+                                <span class="badge bg-success px-3 py-2">موجود شد ({{ res.book.quantity }} عدد)</span>
+                            {% else %}
+                                <span class="badge bg-secondary px-3 py-2">در انتظار موجود شدن</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ res.created_jalali|default:"-" }}</td>
+                        <td>
+                            <form method="post" action="{% url 'cancel_reservation' res.id %}" class="d-inline m-0">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm px-3">لغو رزرو</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            در حال حاضر هیچ کتابی رزرو نکرده‌اید.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

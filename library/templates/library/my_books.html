@@ -1,0 +1,94 @@
+{% extends 'library/base.html' %}
+
+{% block title %}کتاب‌های در امانت من{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 p-4 text-end" dir="rtl">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h3 class="fw-bold m-0">کتاب‌های در امانت من</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'book_list' %}" class="btn btn-outline-primary btn-sm px-3">لیست کتاب‌ها</a>
+            <a href="{% url 'home' %}" class="btn btn-secondary btn-sm px-3">بازگشت به صفحه اصلی</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4 text-center">
+        <div class="col-md-4">
+            <div class="p-3 border rounded-3 bg-light h-100">
+                <div class="text-muted small mb-1">جریمه‌های ثبت‌شده قبلی</div>
+                <div class="fw-bold fs-5 text-dark">{{ past_fines }} تومان</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded-3 bg-light h-100">
+                <div class="text-muted small mb-1">جریمه لحظه‌ای امانت‌های فعلی</div>
+                <div class="fw-bold fs-5 {% if current_total_fine > 0 %}text-danger{% else %}text-success{% endif %}">
+                    {{ current_total_fine }} تومان
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded-3 bg-light h-100">
+                <div class="text-muted small mb-1">مجموع کل جریمه‌ها</div>
+                <div class="fw-bold fs-5 text-primary">{{ total_all_fines }} تومان</div>
+            </div>
+        </div>
+    </div>
+
+    {% if current_total_fine > 0 %}
+        <div class="alert alert-danger py-2 px-3 small mb-4">
+            شما در حال حاضر <strong>{{ current_total_fine }} تومان</strong> جریمه تأخیر روی کتاب‌های در امانت خود دارید.
+        </div>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center mb-0" dir="rtl">
+            <thead class="table-light">
+                <tr>
+                    <th>عنوان کتاب</th>
+                    <th>تاریخ امانت</th>
+                    <th>تاریخ سررسید</th>
+                    <th>تعداد تمدید</th>
+                    <th>وضعیت جریمه</th>
+                    <th>وضعیت / عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loan in loans %}
+                    <tr>
+                        <td class="fw-semibold">{{ loan.book.title }}</td>
+                        <td>{{ loan.loan_date_jalali|default:loan.loan_date }}</td>
+                        <td>{{ loan.due_date_jalali|default:loan.due_date }}</td>
+                        <td>{{ loan.renew_count }} از {{ max_renewals }}</td>
+                        <td>
+                            {% if loan.current_fine > 0 %}
+                                <span class="badge bg-danger px-3 py-2">
+                                    {{ loan.delay_days }} روز تاخیر ({{ loan.current_fine }} تومان)
+                                </span>
+                            {% else %}
+                                <span class="badge bg-success px-3 py-2">بدون جریمه</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-success px-3 py-2 mb-1 d-inline-block">در امانت</span>
+                            <form method="post" action="{% url 'renew_loan' loan.id %}" class="d-inline ms-1">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-primary btn-sm px-2">
+                                    تمدید امانت
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            در حال حاضر هیچ کتابی در امانت شما نیست.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+

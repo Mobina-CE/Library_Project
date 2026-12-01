@@ -1,0 +1,80 @@
+{% extends 'library/base.html' %}
+
+{% block title %}ثبت کتاب جدید{% endblock %}
+
+{% block content %}
+<style>
+    .form-card {
+        max-width: 620px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 2rem;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+        border: 1px solid #e2e8f0;
+    }
+    .form-card .field-group {
+        margin-bottom: 1.15rem;
+    }
+    .form-card label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        color: #334155;
+        font-size: 0.92rem;
+    }
+    .form-card input[type="text"],
+    .form-card input[type="number"],
+    .form-card select,
+    .form-card textarea {
+        width: 100%;
+        height: 42px;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.95rem;
+        color: #0f172a;
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-card textarea {
+        height: auto;
+        min-height: 90px;
+    }
+    .form-card input:focus,
+    .form-card select:focus,
+    .form-card textarea:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+</style>
+
+<div class="form-card">
+    <h3 class="fw-bold text-center mb-4">ثبت کتاب جدید</h3>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="field-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-2">
+            ثبت کتاب
+        </button>
+    </form>
+
+    <hr class="my-4">
+    <div class="text-center">
+        <a href="{% url 'home' %}" class="text-decoration-none small">← بازگشت به صفحه اصلی</a>
+    </div>
+</div>
+{% endblock %}

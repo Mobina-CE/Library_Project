@@ -1,0 +1,50 @@
+{% extends 'library/base.html' %}
+
+{% block title %}پنل کتابدار - کتاب‌های امانت داده شده{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4 p-4 text-end" dir="rtl">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <h3 class="fw-bold m-0">کتاب‌های امانت داده شده</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'book_list' %}" class="btn btn-outline-primary btn-sm px-3">لیست کتاب‌ها</a>
+            <a href="{% url 'home' %}" class="btn btn-secondary btn-sm px-3">بازگشت به صفحه اصلی</a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center mb-0" dir="rtl">
+            <thead class="table-light">
+                <tr>
+                    <th>عنوان کتاب</th>
+                    <th>کاربر امانت‌گیرنده</th>
+                    <th>تاریخ امانت</th>
+                    <th>تاریخ سررسید</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loan in loans %}
+                    <tr>
+                        <td class="fw-semibold">{{ loan.book.title }}</td>
+                        <td>{{ loan.member.username }}</td>
+                        <td>{{ loan.loan_date_jalali|default:loan.loan_date }}</td>
+                        <td>{{ loan.due_date_jalali|default:loan.due_date }}</td>
+                        <td>
+                            <a href="{% url 'return_book' loan.id %}" class="btn btn-success btn-sm px-3">
+                                ثبت بازگشت
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            در حال حاضر هیچ کتابی در امانت نیست.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'library/base.html' %}
+
+{% block title %}درخواست امانت: {{ book.title }}{% endblock %}
+
+{% block content %}
+<style>
+    .borrow-card {
+        max-width: 540px;
+        margin: 1.5rem auto;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 2rem;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+        border: 1px solid #e2e8f0;
+        direction: rtl;
+        text-align: right;
+    }
+    .borrow-card .field-label {
+        display: block;
+        width: 100%;
+        text-align: right !important;
+        direction: rtl !important;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.45rem;
+    }
+    .borrow-card .date-box {
+        display: block;
+        width: 100%;
+        padding: 0.55rem 0.85rem;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        color: #1e293b;
+        direction: rtl !important;
+        text-align: right !important;
+        font-size: 0.98rem;
+    }
+</style>
+
+<div class="borrow-card" dir="rtl">
+    <h3 class="fw-bold text-center mb-2">درخواست امانت: {{ book.title }}</h3>
+    <p class="text-muted text-center small mb-4">
+        مهلت امانت این کتاب ۱۴ روز از تاریخ ثبت در نظر گرفته می‌شود.
+    </p>
+
+    <form method="post" novalidate dir="rtl">
+        {% csrf_token %}
+
+        <div class="mb-3" dir="rtl">
+            <span class="field-label">تاریخ ثبت امانت:</span>
+            <div class="date-box">{{ today_jalali }}</div>
+        </div>
+
+        <div class="mb-4" dir="rtl">
+            <span class="field-label">مهلت بازگشت:</span>
+            <div class="date-box">{{ due_date_jalali }}</div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+            ثبت امانت
+        </button>
+    </form>
+
+    <div class="text-center mt-3 small">
+        <a href="{% url 'book_list' %}" class="text-decoration-none">← بازگشت به لیست کتاب‌ها</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'library/base.html' %}
+
+{% block title %}جزئیات کتاب - {{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold m-0">جزئیات کتاب</h4>
+    <a href="{% url 'book_list' %}" class="btn btn-outline-secondary btn-sm">بازگشت به لیست کتاب‌ها</a>
+</div>
+
+<div class="card border-0 bg-light p-3 mb-4">
+    <p class="mb-2"><strong>عنوان:</strong> {{ book.title }}</p>
+    <p class="mb-2"><strong>نویسنده:</strong> {{ book.author }}</p>
+    <p class="mb-2"><strong>ناشر:</strong> {{ book.publisher }}</p>
+    <p class="mb-2"><strong>سال انتشار:</strong> {{ book.publish_year }}</p>
+    <p class="mb-0"><strong>دسته‌بندی:</strong> {{ book.category }}</p>
+</div>
+
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div>
+        <strong>وضعیت موجودی:</strong>
+        {% if book.quantity > 0 %}
+            <span class="badge bg-success">موجود ({{ book.quantity }} عدد)</span>
+        {% else %}
+            <span class="badge bg-secondary">ناموجود</span>
+        {% endif %}
+    </div>
+
+    {% if user.is_authenticated and not user.is_librarian and book.quantity > 0 %}
+        <a href="{% url 'borrow_book' book.id %}" class="btn btn-primary">درخواست امانت</a>
+    {% endif %}
+</div>
+{% endblock %}

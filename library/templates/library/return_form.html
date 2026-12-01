@@ -1,0 +1,119 @@
+{% extends 'library/base.html' %}
+
+{% block title %}ثبت بازگشت و محاسبه جریمه | سیستم مدیریت کتابخانه{% endblock %}
+
+{% block extra_css %}
+<style>
+    .return-card {
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        max-width: 820px;
+        margin: 24px auto 0;
+    }
+
+    .return-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .return-title {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #212529;
+        margin: 0;
+    }
+
+    .info-table th {
+        width: 28%;
+        background-color: #f8f9fa;
+        color: #212529;
+        font-weight: 700;
+        text-align: right !important;
+        vertical-align: middle;
+    }
+
+    .info-table td {
+        text-align: right !important;
+        vertical-align: middle;
+        color: #343a40;
+    }
+
+    .status-alert {
+        text-align: right !important;
+        border-radius: 10px;
+        padding: 16px 20px;
+        font-size: 0.98rem;
+        line-height: 1.8;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .actions-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 24px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="return-card">
+    <div class="return-header">
+        <h1 class="return-title">ثبت بازگشت کتاب و محاسبه جریمه</h1>
+        <a href="{% url 'librarian_loans' %}" class="btn btn-outline-secondary">بازگشت به لیست امانت‌ها</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered info-table mb-0">
+            <tbody>
+                <tr>
+                    <th>عنوان کتاب</th>
+                    <td>{{ loan.book.title }}</td>
+                </tr>
+                <tr>
+                    <th>امانت‌گیرنده</th>
+                    <td>{{ loan.member.username }}</td>
+                </tr>
+                <tr>
+                    <th>تاریخ امانت</th>
+                    <td>{{ loan_date_jalali }}</td>
+                </tr>
+                <tr>
+                    <th>تاریخ سررسید</th>
+                    <td>{{ due_date_jalali }}</td>
+                </tr>
+                <tr>
+                    <th>تاریخ امروز</th>
+                    <td>{{ today_jalali }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    {% if delay_days > 0 %}
+        <div class="alert alert-warning status-alert" style="text-align: right !important;" role="alert">
+            این کتاب با <strong>{{ delay_days }}</strong> روز تاخیر بازگردانده می‌شود
+            {% if daily_fine %}(نرخ روزانه: {{ daily_fine }} تومان){% endif %}.
+            <strong>مبلغ جریمه: {{ fine_amount }} تومان</strong>
+        </div>
+    {% else %}
+        <div class="alert alert-success status-alert" style="text-align: right !important;" role="alert">
+            این کتاب بدون تاخیر بازگردانده می‌شود. <strong>مبلغ جریمه: {{ fine_amount }} تومان</strong>
+        </div>
+    {% endif %}
+
+    <form method="post" class="actions-row">
+        {% csrf_token %}
+        <a href="{% url 'librarian_loans' %}" class="btn btn-outline-secondary px-4 py-2">انصراف</a>
+        <button type="submit" class="btn btn-success px-4 py-2 fw-bold">تایید و ثبت نهایی بازگشت</button>
+    </form>
+</div>
+{% endblock %}

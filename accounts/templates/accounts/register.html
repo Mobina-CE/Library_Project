@@ -1,0 +1,134 @@
+{% extends 'library/base.html' %}
+
+{% block title %}ثبت‌نام در سیستم{% endblock %}
+
+{% block content %}
+<style>
+    .register-page-wrap {
+        width: 100%;
+        display: flex !important;
+        justify-content: center !important;
+        direction: rtl !important;
+        text-align: right !important;
+        padding: 1.5rem 0;
+    }
+    .register-box {
+        width: 100%;
+        max-width: 520px;
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 2rem;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+        border: 1px solid #e2e8f0;
+        direction: rtl !important;
+        text-align: right !important;
+        margin: 0 auto !important;
+    }
+    .register-box .reg-title-center {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        direction: rtl !important;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    .register-box .reg-row {
+        width: 100%;
+        margin-bottom: 1.2rem;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    .register-box .reg-title-label {
+        display: block !important;
+        width: 100% !important;
+        text-align: right !important;
+        direction: rtl !important;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.45rem;
+    }
+    .register-box input,
+    .register-box select,
+    .register-box textarea {
+        display: block !important;
+        width: 100% !important;
+        height: 44px;
+        padding: 0.45rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    .register-box .reg-help-text {
+        display: block !important;
+        width: 100% !important;
+        text-align: right !important;
+        direction: rtl !important;
+        font-size: 0.82rem;
+        color: #64748b;
+        margin-top: 0.35rem;
+        line-height: 1.65;
+    }
+    .register-box .reg-help-text ul {
+        margin: 0.25rem 0 0 0 !important;
+        padding-right: 1.25rem !important;
+        padding-left: 0 !important;
+        text-align: right !important;
+        direction: rtl !important;
+    }
+    .register-box .reg-help-text li {
+        text-align: right !important;
+        direction: rtl !important;
+    }
+    .register-box .footer-center-links {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        direction: rtl !important;
+    }
+</style>
+
+<div class="register-page-wrap" dir="rtl">
+    <div class="register-box" dir="rtl">
+        <h3 class="reg-title-center">ثبت‌نام در سیستم</h3>
+
+        <form method="post" novalidate dir="rtl">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger small text-end">
+                    {{ form.non_field_errors|striptags }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="reg-row" dir="rtl">
+                    <span class="reg-title-label">{{ field.label }}:</span>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="reg-help-text">{{ field.help_text|safe }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1 text-end">
+                            {{ field.errors|striptags }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-2">
+                ثبت‌نام
+            </button>
+        </form>
+
+        <hr class="my-4">
+        <div class="footer-center-links small" dir="rtl">
+            <div class="mb-2">
+                حساب دارید؟ <a href="{% url 'login' %}" class="text-decoration-none fw-semibold">وارد شوید</a>
+            </div>
+            <a href="{% url 'home' %}" class="text-decoration-none text-muted">← بازگشت به صفحه اصلی</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
